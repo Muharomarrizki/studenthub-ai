@@ -17,7 +17,18 @@ StudentHub AI adalah aplikasi manajemen akademik berbasis web yang membantu maha
 
 ## 🖼️ Preview
 
-<img width="100%" src="https://via.placeholder.com/1200x600?text=StudentHub+AI" alt="StudentHub AI">
+<img width="1914" height="991" alt="image" src="https://github.com/user-attachments/assets/181e43ef-61e2-435d-bcb1-730d79d31e3c" />
+
+<img width="1920" height="989" alt="image" src="https://github.com/user-attachments/assets/47a5e27e-fc97-4b7b-b7ad-4009eb5e1ccc" />
+
+<img width="1918" height="991" alt="image" src="https://github.com/user-attachments/assets/51a77901-e9f6-478e-9b65-dd3721619894" />
+
+<img width="1898" height="1004" alt="image" src="https://github.com/user-attachments/assets/f1a76ac2-c7ab-4b44-a5fc-38e0576a54c0" />
+
+<img width="1920" height="988" alt="image" src="https://github.com/user-attachments/assets/100d13b9-273c-4833-b2f3-c44c7afee786" />
+
+<img width="1920" height="995" alt="image" src="https://github.com/user-attachments/assets/a0491501-36bb-48a1-bb29-d3841bf65ead" />
+
 
 ---
 
@@ -141,7 +152,7 @@ StudentHub AI dibuat untuk membantu mahasiswa mengelola aktivitas akademik dalam
 
 ## 👨‍💻 Developer
 
-**Muharomar Rizki**
+**Muharomarrizki**
 
 - GitHub : https://github.com/Muharomarrizki
 
