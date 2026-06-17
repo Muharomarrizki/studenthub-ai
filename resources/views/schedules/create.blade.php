@@ -10,11 +10,30 @@
         </a>
     </div>
 
+    @php
+        $jamKuliah = [
+            1  => ['07:30', '08:30'],
+            2  => ['08:30', '09:30'],
+            3  => ['09:30', '10:30'],
+            4  => ['10:30', '11:30'],
+            5  => ['11:30', '12:30'],
+            6  => ['12:30', '13:30'],
+            7  => ['13:30', '14:30'],
+            8  => ['14:30', '15:30'],
+            9  => ['15:30', '16:30'],
+            10 => ['16:30', '17:30'],
+            11 => ['17:30', '18:30'],
+            12 => ['18:30', '19:30'],
+            13 => ['19:30', '20:30'],
+            14 => ['20:30', '21:30'],
+        ];
+    @endphp
+
     <div class="row justify-content-center">
         <div class="col-lg-7">
             <div class="card">
                 <div class="card-body p-4">
-                    <form action="{{ route('schedules.store') }}" method="POST">
+                    <form action="{{ route('schedules.store') }}" method="POST" id="scheduleForm">
                         @csrf
 
                         <div class="mb-3">
@@ -53,6 +72,23 @@
                             @error('day')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        {{-- Jam picker --}}
+                        <div class="mb-3">
+                            <label for="jam_picker" class="form-label fw-semibold">
+                                Jam Kuliah
+                                <span class="text-muted fw-normal small">(pilih dari daftar atau isi manual)</span>
+                            </label>
+                            <select id="jam_picker" class="form-select mb-2"
+                                    onchange="applyJam(this.value)">
+                                <option value="">-- Pilih Jam Kuliah --</option>
+                                @foreach($jamKuliah as $ke => $jam)
+                                    <option value="{{ $jam[0] }}|{{ $jam[1] }}">
+                                        Jam ke-{{ $ke }} &nbsp; {{ $jam[0] }} – {{ $jam[1] }}
+                                    </option>
+                                @endforeach
+                            </select>
                         </div>
 
                         <div class="row g-3 mb-3">
@@ -100,4 +136,13 @@
     </div>
 
 </div>
+
+<script>
+function applyJam(value) {
+    if (!value) return;
+    const [start, end] = value.split('|');
+    document.getElementById('start_time').value = start;
+    document.getElementById('end_time').value   = end;
+}
+</script>
 @endsection

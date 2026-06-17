@@ -46,8 +46,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('certificates', CertificateController::class);
     Route::resource('projects', ProjectController::class);
 
-    // AI Assistant
-    Route::resource('chats', ChatController::class);
+    // AI Assistant — chat sessions
+    Route::get('/chats', [ChatController::class, 'index'])->name('chats.index');
+    Route::post('/chats/new', [ChatController::class, 'newSession'])->name('chats.new');
+    Route::get('/chats/{chatSession}', [ChatController::class, 'show'])->name('chats.show');
+    Route::post('/chats/{chatSession}/message', [ChatController::class, 'sendMessage'])->name('chats.message');
+    Route::delete('/chats/{chatSession}', [ChatController::class, 'destroy'])->name('chats.destroy');
 
     // Export
     Route::get('/export/cv', [\App\Http\Controllers\ExportController::class, 'exportCV'])->name('export.cv');
